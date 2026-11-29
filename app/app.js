@@ -229,12 +229,12 @@ const recipeTagRules = {
 };
 
 const monthlyRecipePriorityTitles = [
-  "プルプル杏仁豆腐 白ごまソース添え",
-  "黒キクラゲ入り蓮根ボール",
-  "コーンときのこの豆乳スープ",
-  "スモークサーモンの味噌シチュー",
-  "ニンニク香る塩麹の鶏じゃが",
-  "リンゴと春雨のヘルシー黒酢あんかけ",
+  "かぶと鶏肉の豆乳スープ",
+  "体ポカポカ 鮭と野菜のグラタン",
+  "さつま芋とりんごのヘルシーポタージュ",
+  "本格チキンシチュー",
+  "塩レモンのさっぱり鍋",
+  "豆乳でカップ茶碗蒸し",
 ];
 
 const recipeSheet = {
@@ -310,7 +310,7 @@ function resetDiagnosis() {
 function getInitialSeason() {
   const params = new URLSearchParams(window.location.search);
   const season = params.get("season");
-  return seasons[season] ? season : "autumn";
+  return seasons[season] ? season : "winter";
 }
 
 function syncSeasonTabs() {
@@ -784,7 +784,7 @@ function pickRecipes(type, recipes) {
       }, 0);
 
       const priorityScore = Math.max(0, 1000 - (Number(recipe.priority) || index + 1)) / 1000;
-      const monthScore = currentSeason === "autumn" && isMonthlyPriorityRecipe(recipe) ? 20 : 0;
+      const monthScore = currentSeason === "winter" && isMonthlyPriorityRecipe(recipe) ? 20 : 0;
 
       return { recipe, score: seasonScore + tagScore + priorityScore + monthScore, index };
     })

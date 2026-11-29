@@ -1,5 +1,5 @@
 const memberConfig = {
-  displayMonth: 11,
+  displayMonth: 12,
 };
 
 const memberSite = document.querySelector("#memberSite");
@@ -16,16 +16,16 @@ const seasonLabels = {
 };
 
 const monthlyRecipePriorityByMonth = {
-  11: {
+  12: {
     haruna: [
-      "プルプル杏仁豆腐 白ごまソース添え",
-      "黒キクラゲ入り蓮根ボール",
-      "コーンときのこの豆乳スープ",
+      "かぶと鶏肉の豆乳スープ",
+      "体ポカポカ 鮭と野菜のグラタン",
+      "さつま芋とりんごのヘルシーポタージュ",
     ],
     gou: [
-      "スモークサーモンの味噌シチュー",
-      "ニンニク香る塩麹の鶏じゃが",
-      "リンゴと春雨のヘルシー黒酢あんかけ",
+      "本格チキンシチュー",
+      "塩レモンのさっぱり鍋",
+      "豆乳でカップ茶碗蒸し",
     ],
   },
 };
@@ -192,13 +192,13 @@ function updateMonthlyContent() {
   const label = seasonLabels[season] || "";
 
   if (currentMonthLabel) {
-    currentMonthLabel.textContent = month === 11
-      ? "11月のお肌たより・年齢を感じさせないお肌の冬支度"
+    currentMonthLabel.textContent = month === 12
+      ? "12月のお肌だより・一年の終わりに、肌をいたわる時間を"
       : `${month}月のお肌だより・${label}のお手入れ`;
   }
 
   if (seasonDiagnosisLink) {
-    seasonDiagnosisLink.href = `../app/index.html?season=${season}&v=20261101a`;
+    seasonDiagnosisLink.href = `../app/index.html?season=${season}&v=20261201a`;
   }
 }
 
